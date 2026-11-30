@@ -234,7 +234,7 @@ Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment file
 ```bibtex
 @misc{song2026repair,
   title         = {Repair the Amplifier, Not the Symptom: Stable World-Model Correction for Agent Rollouts},
-  author        = {Anonymous Authors},
+  author        = {Xinyuan Song},
   year          = {2026},
   eprint        = {2607.01767},
   archivePrefix = {arXiv},
