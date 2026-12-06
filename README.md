@@ -1,8 +1,8 @@
+<div align="center">
+
 # Repair the Amplifier, Not the Symptom
 
-<p align="center">
-  <strong>Stable World-Model Correction for Agent Rollouts</strong>
-</p>
+<h3 align="center">Stable World-Model Correction for Agent Rollouts</h3>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2607.01767"><img src="https://img.shields.io/badge/arXiv-2607.01767-b31b1b.svg" alt="arXiv"></a>
@@ -14,50 +14,69 @@
   <strong>Anonymous Authors</strong>
 </p>
 
+<p align="center">
+  <a href="#-paper"><b>Paper</b></a> &nbsp;·&nbsp;
+  <a href="#-pipeline"><b>Pipeline</b></a> &nbsp;·&nbsp;
+  <a href="#-motivation"><b>Motivation</b></a> &nbsp;·&nbsp;
+  <a href="#-quick-start"><b>Quick Start</b></a> &nbsp;·&nbsp;
+  <a href="#-reproducing-results"><b>Reproducing Results</b></a> &nbsp;·&nbsp;
+  <a href="#-citation"><b>Citation</b></a>
+</p>
+
+</div>
+
 Official implementation of <strong>WM-SAR</strong> (World-Model Subgraph Amplification Repair), a world-model corrector that repairs failed agent rollouts by targeting the causal subgraph that repeatedly amplifies error, rather than patching the most visible local symptom.
 
-## At A Glance
+## 📌 At A Glance
 
 | Artifact review question | Entry point |
-| --- | --- |
-| Research question | Can agent rollout failures be repaired by correcting the causal amplifier rather than the final symptom? |
-| Core method | WM-SAR identifies stable repair regions in failure graphs and compares subgraph repair against pointwise correction. |
-| Included artifacts | Synthetic and LLM experiments, budget studies, benchmark topology tests, and API references. |
-| Fast validation | `python experiments/run_all.py` |
-| Paper-scale reproduction | Synthetic, parametric, subgraph-vs-pointwise, spectral, context-limited, and optional LLM repair experiments. |
+| :-- | :-- |
+| **Research question** | Can agent rollout failures be repaired by correcting the causal amplifier rather than the final symptom? |
+| **Core method** | WM-SAR identifies stable repair regions in failure graphs and compares subgraph repair against pointwise correction. |
+| **Included artifacts** | Synthetic and LLM experiments, budget studies, benchmark topology tests, and API references. |
+| **Fast validation** | `python experiments/run_all.py` |
+| **Paper-scale reproduction** | Synthetic, parametric, subgraph-vs-pointwise, spectral, context-limited, and optional LLM repair experiments. |
 
-## Paper
+## 📄 Paper
 
 **Repair the Amplifier, Not the Symptom: Stable World-Model Correction for Agent Rollouts**  
 Anonymous Authors. arXiv:2607.01767, 2026.
 
 Paper: [arXiv abstract](https://arxiv.org/abs/2607.01767) · [PDF](https://arxiv.org/pdf/2607.01767)
 
-## Pipeline
+## 🧩 Pipeline
 
 <p align="center">
   <a href="figures/pipeline.pdf"><img src="figures/pipeline.png" width="640" alt="Three repair strategies for failed agent rollouts"></a>
 </p>
 
-Selectable-text figure: [PDF](figures/pipeline.pdf) · [SVG](figures/pipeline.svg).
+<div align="center">
+
+<sub>Selectable-text figure: [PDF](figures/pipeline.pdf) · [SVG](figures/pipeline.svg).</sub>
+
+</div>
 
 Greedy point repair sends only the most visible failed node to the LLM, and local repair expands to a fixed neighborhood. WM-SAR instead scores the failure graph with GEAF, grows a compact relief region, and gives the LLM the connected subgraph that is most responsible for error amplification.
 
-## Motivation
+## 💡 Motivation
 
 <p align="center">
   <a href="figures/intuition.pdf"><img src="figures/intuition.png" width="640" alt="Why pointwise repair fails to suppress error re-amplification"></a>
 </p>
 
-Selectable-text figure: [PDF](figures/intuition.pdf) · [SVG](figures/intuition.svg).
+<div align="center">
+
+<sub>Selectable-text figure: [PDF](figures/intuition.pdf) · [SVG](figures/intuition.svg).</sub>
+
+</div>
 
 Pointwise and shallow local repairs can make individual nodes look correct while leaving the amplification chain intact. WM-SAR severs the high-coupling repair region so downstream error growth is suppressed rather than merely delayed.
 
-## Overview
+## 📖 Overview
 
 Persistent agents fail inside large planning graphs, not only at isolated prediction nodes. WM-SAR is a graph-based framework for repairing those failed rollouts in place. It converts a failed rollout into a *failure graph*, computes a Graph Error Amplification Factor (GEAF) to identify where errors are repeatedly amplified, and extracts a compact connected repair region with a seed-grow-prune algorithm. The resulting context is small enough for realistic LLM repair calls while still covering the causal subgraph that drives the failure.
 
-## Key Contributions
+## ✨ Key Contributions
 
 - Converts failed agent and world-model rollouts into directed failure graphs.
 - Identifies error-amplifying regions with GEAF spectral/random-walk scores.
@@ -65,7 +84,7 @@ Persistent agents fail inside large planning graphs, not only at isolated predic
 - Compares WM-SAR with greedy point repair, local k-hop repair, window repair, engineering correctors, and LLM baselines.
 - Runs core graph-simulation experiments without API keys; model API credentials are needed only for optional LLM repair experiments.
 
-## Requirements
+## 💻 Requirements
 
 ```bash
 pip install -r requirements.txt
@@ -79,7 +98,7 @@ Dependencies:
 
 Tested with Python 3.13.7.
 
-## Quick Start
+## 🚀 Quick Start
 
 ```python
 from wm_sar import data_generator as dg, failure_graph as fg, baselines as bl, repair_executor as re_
@@ -102,7 +121,7 @@ for name, p in sorted(all_plans.items()):
     print(f"{name:<30} rec={r['recovered']}  cost={p.token_cost}")
 ```
 
-## Reproducing Results
+## 🧪 Reproducing Results
 
 ### Non-LLM experiments (no API key needed)
 
@@ -137,7 +156,7 @@ python experiments/exp_multiapi.py
 
 All results are saved as JSON to `experiments/results/`.
 
-## Repository Structure
+## 📁 Repository Structure
 
 ```text
 .
@@ -163,7 +182,7 @@ All results are saved as JSON to `experiments/results/`.
 `-- README.md
 ```
 
-## API Reference
+## 🧰 API Reference
 
 ### `WMSARConfig`
 
@@ -222,18 +241,18 @@ from wm_sar.failure_graph import agent_rollout_to_graph
 G = agent_rollout_to_graph(rollout)
 ```
 
-## Artifact Notes
+## 📦 Artifact Notes
 
 Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment files, smoke checks, data boundaries, and paper-scale entry points.
 
-## Reproducibility Notes
+## 🔁 Reproducibility Notes
 
 - **Release.** Source code, configuration files, and runnable entry points are tracked here.
 - **Runs.** Start with the smoke or quick-start commands before full grids; record commit hash, Python version, model/backend identifiers, seeds, and command-line arguments.
 - **Data.** Large datasets, benchmark downloads, generated outputs, and API keys are not tracked. Use the data/configuration notes above to recreate or point to local copies.
 - **Reporting.** Keep raw run folders fixed for paper-scale runs and regenerate tables or figures from logged artifacts with the listed scripts.
 
-## Citation
+## 📝 Citation
 
 ```bibtex
 @misc{song2026repair,
@@ -247,6 +266,6 @@ Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment file
 }
 ```
 
-## License
+## 📜 License
 
 MIT
